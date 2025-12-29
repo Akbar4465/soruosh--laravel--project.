@@ -17,11 +17,16 @@ class UsersTable
         return $table
             ->columns([  
                 ImageColumn::make('pic')
-                ->disk('public')                     
-                ->label('تصویر پروفایل')  
-                ->defaultImageUrl('/profiles/karbar.PNG')
-                ->width(100)
+                ->disk('public')
+                ->label('تصویر پروفایل')
+                ->getStateUsing(fn ($record) =>
+                $record->pic
+                ? $record->pic
+                : 'profiles/karbar.PNG'
+                )
+                ->width(80)
                 ->circular(),
+
                 TextColumn::make('admin')
                 ->label('مدیر')
                     ->searchable(),

@@ -13,10 +13,14 @@ class UserInfolist
         return $schema
             ->components([
                 ImageEntry::make('pic')
-                ->disk('public') 
-                ->defaultImageUrl('/profiles/karbar.PNG')               
+                ->disk('public')
                 ->label('تصویر پروفایل')
-                ->width(100)
+                ->getStateUsing(fn ($record) =>
+                $record->pic
+                ? $record->pic
+                : 'profiles/karbar.PNG'
+                )
+                ->width(130)
                 ->circular(),             
                 TextEntry::make('admin')
                 ->label('مدیر سایت'),
@@ -27,7 +31,7 @@ class UserInfolist
                 TextEntry::make('name')
                 ->label("نام و نام خانوادگی"),
                 TextEntry::make('username')
-                ->label("نلم کاربری")
+                ->label("نام کاربری")
                     ->placeholder('-'),
                 TextEntry::make('email')
                     ->label('آدرس ایمیل'),
